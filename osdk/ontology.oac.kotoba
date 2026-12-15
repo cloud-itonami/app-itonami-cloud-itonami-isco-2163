@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2163
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.productgarmentdesignpractice.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2163")
+  (:iri-base "https://itonami.cloud/ns/product-garment-design-practice#")
+
+  (class :product-garment-design-practice/DesignConcept
+    (:extends [:kotoba/Resource])
+    (:implements [:product-garment-design-practice/DomainGovernedArtifact])
+    (:primary-key :product-garment-design-practice/entityId)
+    (:required [:product-garment-design-practice/entityId :product-garment-design-practice/conceptTitle :product-garment-design-practice/seasonYear :product-garment-design-practice/silhouetteType :product-garment-design-practice/robotConfidence])
+    (:invariant "A DesignConcept must have at least one MaterialSpecification before a SafetyComplianceAssessment can be generated.")
+    (:meaning "governor-gated artifact"))
+
+  (class :product-garment-design-practice/MaterialSpecification
+    (:extends [:kotoba/Resource])
+    (:implements [:product-garment-design-practice/DomainGovernedArtifact])
+    (:primary-key :product-garment-design-practice/entityId)
+    (:required [:product-garment-design-practice/entityId :product-garment-design-practice/fabricComposition :product-garment-design-practice/patternPieceCount :product-garment-design-practice/sustainableRating :product-garment-design-practice/circularityScore])
+    (:invariant "ProductionSignOff can only be created by a licensed designer identity; robot-initiated creation is rejected by the Design Governor.")
+    (:meaning "exclusive human authority"))
+
+  (class :product-garment-design-practice/SafetyComplianceAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:product-garment-design-practice/DomainGovernedArtifact])
+    (:primary-key :product-garment-design-practice/entityId)
+    (:required [:product-garment-design-practice/entityId :product-garment-design-practice/regulatoryFramework :product-garment-design-practice/complianceStatus :product-garment-design-practice/openFindings :product-garment-design-practice/requiresCertification :product-garment-design-practice/assessedAt])
+    (:invariant "If requiresCertification is true, no ProductionSignOff may be recorded until a certified assessment status is present.")
+    (:meaning "regulatory gate"))
+
+  (class :product-garment-design-practice/ProductionSignOff
+    (:extends [:kotoba/Resource])
+    (:implements [:product-garment-design-practice/DomainGovernedArtifact])
+    (:primary-key :product-garment-design-practice/entityId)
+    (:required [:product-garment-design-practice/entityId :product-garment-design-practice/designerLicenseId :product-garment-design-practice/signOffDecision :product-garment-design-practice/productionVolume :product-garment-design-practice/governorApproval :product-garment-design-practice/signedAt])
+    (:invariant "A CraftPreservationRecord with riskLevel 'critical' must be linked to at least one SupplyChainTransparencyEntry for monitoring.")
+    (:meaning "heritage preservation anchor"))
+
+  (class :product-garment-design-practice/CraftPreservationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:product-garment-design-practice/DomainGovernedArtifact])
+    (:primary-key :product-garment-design-practice/entityId)
+    (:required [:product-garment-design-practice/entityId :product-garment-design-practice/techniqueName :product-garment-design-practice/originRegion :product-garment-design-practice/practitionerCount :product-garment-design-practice/riskLevel :product-garment-design-practice/documentedAt])
+    (:invariant "transparencyScore must be recalculated whenever auditRequired transitions from false to true.")
+    (:meaning "traceability ledger"))
+
+  (class :product-garment-design-practice/SupplyChainTransparencyEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:product-garment-design-practice/DomainGovernedArtifact])
+    (:primary-key :product-garment-design-practice/entityId)
+    (:required [:product-garment-design-practice/entityId :product-garment-design-practice/supplierName :product-garment-design-practice/originCountry :product-garment-design-practice/transparencyScore :product-garment-design-practice/auditRequired :product-garment-design-practice/verifiedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A traceability record linking a material or component to its supply-chain origin, supporting circular-economy and ethical-sourcing goals."))
+
+  (relation :product-garment-design-practice/conceptHasSpecification
+    (:from :product-garment-design-practice/DesignConcept)
+    (:to :product-garment-design-practice/MaterialSpecification)
+    (:foreign-key :product-garment-design-practice/entityId))
+
+  (relation :product-garment-design-practice/conceptHasComplianceAssessment
+    (:from :product-garment-design-practice/DesignConcept)
+    (:to :product-garment-design-practice/SafetyComplianceAssessment)
+    (:foreign-key :product-garment-design-practice/entityId))
+
+  (relation :product-garment-design-practice/conceptRequiresSignOff
+    (:from :product-garment-design-practice/DesignConcept)
+    (:to :product-garment-design-practice/ProductionSignOff)
+    (:foreign-key :product-garment-design-practice/entityId))
+
+  (relation :product-garment-design-practice/specificationReferencesCraft
+    (:from :product-garment-design-practice/MaterialSpecification)
+    (:to :product-garment-design-practice/CraftPreservationRecord)
+    (:foreign-key :product-garment-design-practice/entityId))
+
+  (relation :product-garment-design-practice/specificationHasSupplyChainEntry
+    (:from :product-garment-design-practice/MaterialSpecification)
+    (:to :product-garment-design-practice/SupplyChainTransparencyEntry)
+    (:foreign-key :product-garment-design-practice/entityId))
+
+  (action :product-garment-design-practice/generate-design-concept
+    (:target :product-garment-design-practice/DesignConcept)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Robot-initiated action to produce a new design concept based on brief parameters, season, and inspiration inputs."))
+
+  (action :product-garment-design-practice/update-material-specification
+    (:target :product-garment-design-practice/MaterialSpecification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Robot-initiated action to revise fabric composition, pattern pieces, or sustainability metrics on an existing specification."))
+
+  (action :product-garment-design-practice/run-safety-compliance-check
+    (:target :product-garment-design-practice/SafetyComplianceAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Robot-initiated action to evaluate a design concept against regulatory frameworks and produce a compliance status."))
+
+  (action :product-garment-design-practice/record-production-sign-off
+    (:target :product-garment-design-practice/ProductionSignOff)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Designer-only action to record a production authorization decision; blocked if governor approval is absent."))
+
+  (action :product-garment-design-practice/document-craft-technique
+    (:target :product-garment-design-practice/CraftPreservationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Robot-assisted action to capture and archive a traditional craft technique with origin and risk metadata."))
+
+  (action :product-garment-design-practice/verify-supply-chain-entry
+    (:target :product-garment-design-practice/SupplyChainTransparencyEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Robot-initiated action to re-verify a supply-chain transparency record and update the transparency score."))
+
+)
