@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DesignConcept } from './DesignConcept.js';
+import type { Isco2163SchemeEntry } from './Isco2163SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProductionSignOff {
+export namespace Isco2163Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'designerLicenseId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorApproval'
-    | 'productionVolume'
-    | 'signedAt'
-    | 'signOffDecision'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly parentConcept: $SingleLinkAccessor<DesignConcept>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2163SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,21 +52,9 @@ export namespace ProductionSignOff {
     /**
      *   property status: active
      *
-     *   display name: 'DesignerLicenseId'
-     */
-    readonly designerLicenseId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,27 +70,39 @@ export namespace ProductionSignOff {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorApproval'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorApproval: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProductionVolume'
+     *   display name: 'ReceiptId'
      */
-    readonly productionVolume: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SignedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly signedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignOffDecision'
+     *   display name: 'RootCid'
      */
-    readonly signOffDecision: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace ProductionSignOff {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProductionSignOff, ProductionSignOff.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2163Receipt, Isco2163Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionSignOff.Props = keyof ProductionSignOff.Props,
-  > = $Osdk.Instance<ProductionSignOff, OPTIONS, K>;
+    K extends keyof Isco2163Receipt.Props = keyof Isco2163Receipt.Props,
+  > = $Osdk.Instance<Isco2163Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionSignOff.Props = keyof ProductionSignOff.Props,
+    K extends keyof Isco2163Receipt.Props = keyof Isco2163Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProductionSignOff extends $ObjectTypeDefinition {
+export interface Isco2163Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProductionSignOff';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco2163Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProductionSignOff.ObjectSet;
-    props: ProductionSignOff.Props;
-    linksType: ProductionSignOff.Links;
-    strictProps: ProductionSignOff.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ProductionSignOff';
-    description: "A licensed designer's exclusive production authorization record; cannot be created or modified by the robot.";
-    displayName: 'Production Sign-Off';
+    objectSet: Isco2163Receipt.ObjectSet;
+    props: Isco2163Receipt.Props;
+    linksType: Isco2163Receipt.Links;
+    strictProps: Isco2163Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco2163Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-2163.';
+    displayName: 'ISCO-2163 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface ProductionSignOff extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentConcept: $ObjectMetadata.Link<DesignConcept, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco2163SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,21 +187,9 @@ export interface ProductionSignOff extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DesignerLicenseId'
-       */
-      designerLicenseId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +205,39 @@ export interface ProductionSignOff extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorApproval'
+       *   display name: 'OntologyVerificationState'
        */
-      governorApproval: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProductionVolume'
+       *   display name: 'ReceiptId'
        */
-      productionVolume: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      signedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignOffDecision'
+       *   display name: 'RootCid'
        */
-      signOffDecision: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface ProductionSignOff extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ProductionSignOff';
+    rid: 'ri.Isco2163Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProductionSignOff = {
+export const Isco2163Receipt = {
   type: 'object',
-  apiName: 'ProductionSignOff',
+  apiName: 'Isco2163Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProductionSignOff',
+    rid: 'ri.Isco2163Receipt',
   },
-} satisfies ProductionSignOff & { internalDoNotUseMetadata: { rid: string } } as ProductionSignOff;
+} satisfies Isco2163Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco2163Receipt;

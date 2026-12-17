@@ -1,6 +1,6 @@
-export { CraftPreservationRecord } from './objects/CraftPreservationRecord.js';
-export { DesignConcept } from './objects/DesignConcept.js';
-export { MaterialSpecification } from './objects/MaterialSpecification.js';
-export { ProductionSignOff } from './objects/ProductionSignOff.js';
-export { SafetyComplianceAssessment } from './objects/SafetyComplianceAssessment.js';
-export { SupplyChainTransparencyEntry } from './objects/SupplyChainTransparencyEntry.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco2163ConceptNode } from './objects/Isco2163ConceptNode.js';
+export { Isco2163CrosswalkEdge } from './objects/Isco2163CrosswalkEdge.js';
+export { Isco2163Receipt } from './objects/Isco2163Receipt.js';
+export { Isco2163SchemeEntry } from './objects/Isco2163SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
